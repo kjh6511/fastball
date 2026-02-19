@@ -1,0 +1,26 @@
+services:
+  # 1. MySQL (공식)
+  mysql:
+    image: mysql:8.0
+    container_name: fastball-mysql
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --skip-character-set-client-handshake
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+    ports:
+      - "3307:3306" #로커 포트:도커 내부 포트
+    volumes:
+      - ./mysql_data:/var/lib/mysql # 데이터 영구 보존을 위한 볼륨 설정
+
+  # 2. Redis (공식)
+  redis:
+    image: redis:latest
+    container_name: fastball-redis
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--notify-keyspace-events", "Ex"]
+
+

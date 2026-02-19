@@ -1,0 +1,65 @@
+HELP.md
+.gradle
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+### VS Code ###
+.vscode/
+
+# local secret config
+src/main/resources/application-local.yml
+
+# env file
+.env
+
+# runtime logs
+logs/
+
+# local uploaded/static runtime files
+uploads/
+
+# local docker persistent volumes
+mysql_data/
+redis_data/
+
+# load test outputs
+loadTest/results/
+loadTest/**/*.html
+loadTest/**/*.json
+k6-results/
+
+# macOS
+.DS_Store
+
+# local agent instruction
+AGENTS.md

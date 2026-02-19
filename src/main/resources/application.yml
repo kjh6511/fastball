@@ -1,0 +1,56 @@
+spring:
+  application:
+    name: fastball
+
+  profiles:
+    active: local
+
+  data:
+    redis:
+      host: ${REDIS_HOST}
+      port: ${REDIS_PORT}
+
+  jpa:
+    hibernate:
+      ddl-auto: update #변경사항만 반영
+      #ddl-auto: create #DB 초기화, 매번 초기화
+    show-sql: true
+#    sql:
+#      init:
+#        mode: always # resources/data.sql 파일을 찾아 자동으로 실행
+
+file:
+  upload:
+    team-logo-dir: ./uploads/teamLogo
+
+#/api로 시작
+server:
+  servlet:
+    context-path: /api
+
+#일정 파일 등록 개발 단계에서는 첫 페이지만 제한
+parser:
+  mode: test
+  row-limit: 30
+
+logging:
+  level:
+    root: INFO
+    com.fastball: DEBUG # 프로젝트 코드는 자세히 보고
+    org.redisson: INFO
+    org.springframework.data.redis: INFO
+
+queue:
+  policy:
+    mode: AUTO
+    threshold: 50
+    batch-size: 10
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
