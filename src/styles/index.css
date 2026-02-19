@@ -1,0 +1,16 @@
+/* @import "tailwindcss"; */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* index.css 하단에 추가 */
+.custom-prev.swiper-button-disabled,
+.custom-next.swiper-button-disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Swiper 기본 화살표는 숨기기 */
+.swiper-button-next, .swiper-button-prev {
+  display: none !important;
+}

@@ -1,0 +1,83 @@
+/* 기본 배경 및 폰트 설정 */
+.main-container {
+  padding: 20px;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+  font-family: 'Pretendard', sans-serif;
+}
+
+h3 {
+  color: #001F3F; /* MLB 네이비 */
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+  font-weight: 800;
+}
+
+/* 1. 구단 로고 섹션 */
+.team-list {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+}
+.team-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  min-width: 70px;
+}
+.team-item img {
+  border-radius: 50%;
+  border: 2px solid #ddd;
+  transition: transform 0.2s;
+}
+.team-item:hover img {
+  transform: scale(1.1);
+  border-color: #0074D9;
+}
+
+/* 2. 게임 카드 슬라이드 */
+.game-card {
+  background: #001F3F; /* MLB 네이비 */
+  color: white;
+  padding: 20px;
+  border-radius: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+.badge {
+  background: #FF4136; /* MLB 레드 */
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: bold;
+}
+.reserve-btn {
+  background: white;
+  color: #001F3F;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* 3. 쿠폰 배너 */
+.coupon-banner {
+  margin-top: 30px;
+  background: linear-gradient(135deg, #0074D9, #001F3F);
+  border-radius: 12px;
+  padding: 20px;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+.coupon-text strong {
+  color: #FFDC00; /* 강조 옐로우 */
+  font-size: 1.2rem;
+}
